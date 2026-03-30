@@ -1,6 +1,9 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:text/controller/card_controller.dart';
 import 'package:text/controller/soul_controller.dart';
+import 'package:text/page/home.dart';
 import 'package:text/utils/base_widget.dart';
 
 class SoulShowPage extends StatefulWidget {
@@ -12,27 +15,218 @@ class SoulShowPage extends StatefulWidget {
 
 class _SoulShowPageState extends State<SoulShowPage> {
   final cardInfo = CardController.soulList[CardController.soulCardNum!];
+  bool change = false;
+  bool opacity = false;
+  final birth = SoulController.birth.value!;
+  double angle = 0.0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
+      await Future.delayed(Duration(milliseconds: 1200));
+      change = true;
+      angle = -(math.pi * 2);
+      setState(() {});
+
+      await Future.delayed(Duration(milliseconds: 100));
+      opacity = true;
+      setState(() {});
+      await Future.delayed(Duration(milliseconds: 120));
+      opacity = false;
+      setState(() {});
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
       body: Padding(
-        padding: .symmetric(horizontal: 20, vertical: 40),
-        child: Stack(children: [beforeTitle()]),
+        padding: .symmetric(horizontal: 20, vertical: 60),
+        child: Stack(
+          children: [
+            beforeTitle(),
+            card(),
+            afterTitle(),
+            afterContent(),
+            afterButton(),
+          ],
+        ),
       ),
     );
   }
 
-  Widget beforeTitle() => Positioned(
-    top: 0,
+  Widget afterButton() => Positioned(
     left: 0,
     right: 0,
-    child: Column(
-      children: [
-        SizedBox(width: 60, child: Image.asset('assets/images/graphic.png')),
-        NaNumText('${cardInfo.number}번 ${cardInfo.name}', Colors.white, 20),
-      ],
+    bottom: 35,
+    child: IgnorePointer(
+      ignoring: change ? false : true,
+      child: AnimatedOpacity(
+        opacity: change ? 1 : 0,
+        duration: Duration(milliseconds: 400),
+        child: GestureDetector(
+          onTap: () {
+            SoulController.birth.value = null;
+            CardController.soulCardNum = null;
+            Navigator.pushAndRemoveUntil(
+              context,
+              PageRouteBuilder(
+                pageBuilder: (context, animation, secondaryAnimation) =>
+                    FadeTransition(opacity: animation, child: HomePage()),
+              ),
+              (route) => false,
+            );
+          },
+          child: Container(
+            width: 55,
+            height: 55,
+            decoration: BoxDecoration(
+              shape: .circle,
+              border: .all(color: Colors.white.withAlpha(120), width: 1),
+            ),
+            padding: .all(12),
+            child: Stack(
+              alignment: .center,
+              children: [
+                Transform.rotate(
+                  angle: math.pi / 4,
+                  child: Container(width: 1, color: Colors.white),
+                ),
+                Transform.rotate(
+                  angle: -math.pi / 4,
+                  child: Container(width: 1, color: Colors.white),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  Widget afterContent() {
+    final text =
+        '${cardInfo.storytelling.replaceAll('.', '.\n').replaceAll('그리고', '\n그리고').replaceAll('모습은', '모습은\n').replaceAll('에 따라', '에 따라\n').replaceAll('선택하고,', '선택하고,\n').replaceAll('발견하고', '발견하고\n').replaceAll('선택을 통해', '선택을 통해\n')}';
+
+    return Positioned(
+      left: 0,
+      right: 0,
+      top: 220,
+      child: AnimatedOpacity(
+        duration: Duration(milliseconds: 400),
+        opacity: change ? 1 : 0,
+        child: SizedBox(
+          height: 360,
+          child: SingleChildScrollView(
+            physics: PageScrollPhysics(),
+            child: Text(
+              text,
+              textAlign: .center,
+              style: TextStyle(
+                height: 2,
+                color: Colors.white,
+                fontSize: 15,
+                fontWeight: .w700,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget afterTitle() => Positioned(
+    left: 130,
+    top: 5,
+    child: AnimatedOpacity(
+      duration: Duration(milliseconds: 400),
+      opacity: change ? 1 : 0,
+      child: Column(
+        crossAxisAlignment: .start,
+        children: [
+          Transform.translate(
+            offset: Offset(-10, 0),
+            child: SizedBox(
+              width: 65,
+              child: Image.asset('assets/images/graphic.png'),
+            ),
+          ),
+          Transform.translate(
+            offset: Offset(0, -10),
+            child: NaNumText(
+              '${birth.year}년 ${birth.month}월 ${birth.day}일생.',
+              Colors.white,
+              16,
+            ),
+          ),
+          SizedBox(height: 15),
+          NaNumText('당신의 소울카드는', Colors.white, 16),
+          SizedBox(height: 10),
+          NaNumText(
+            '${cardInfo.number}번 ${cardInfo.name} 입니다.',
+            Colors.white,
+            15,
+          ),
+        ],
+      ),
+    ),
+  );
+
+  Widget card() => AnimatedAlign(
+    alignment: change ? .topLeft : .center,
+    duration: Duration(milliseconds: 750),
+    curve: Curves.easeOutCubic,
+    child: AnimatedOpacity(
+      opacity: opacity ? 0.4 : 1,
+      duration: Duration(milliseconds: 120),
+      child: TweenAnimationBuilder(
+        duration: Duration(milliseconds: 700),
+        curve: Curves.easeOut,
+        tween: Tween<double>(begin: 0.0, end: angle),
+        builder: (context, value, child) => Transform(
+          transform: .identity()
+            ..setEntry(3, 2, 0.002)
+            ..rotateY(value),
+          alignment: .center,
+          child: AnimatedContainer(
+            width: change ? 115 : 225,
+            height: change ? 165 : 325,
+            clipBehavior: .hardEdge,
+            decoration: BoxDecoration(borderRadius: .circular(16)),
+            duration: Duration(milliseconds: 500),
+            curve: Curves.easeOutCubic,
+            child: Image.asset(
+              'assets/images/tarot_cards/${cardInfo.image}',
+              fit: .cover,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  Widget beforeTitle() => Positioned(
+    top: 20,
+    left: 0,
+    right: 0,
+    child: AnimatedOpacity(
+      duration: Duration(milliseconds: 400),
+      opacity: change ? 0 : 1,
+      child: Column(
+        children: [
+          SizedBox(width: 60, child: Image.asset('assets/images/graphic.png')),
+          Transform.translate(
+            offset: Offset(0, -10),
+            child: NaNumText(
+              '${cardInfo.number}번 ${cardInfo.name}',
+              Colors.white,
+              20,
+            ),
+          ),
+        ],
+      ),
     ),
   );
 }

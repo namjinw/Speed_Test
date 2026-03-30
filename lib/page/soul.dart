@@ -119,6 +119,9 @@ class _SoulPageState extends State<SoulPage> {
             return;
           }
 
+          await SoulController.saveMoon(-10);
+          await SoulController.getMoon();
+
           int number = getSoulNumber(SoulController.birth.value!);
           CardController.soulCardNum = number - 1;
 
@@ -128,7 +131,7 @@ class _SoulPageState extends State<SoulPage> {
               pageBuilder: (context, animation, secondaryAnimation) =>
                   FadeTransition(opacity: animation, child: SoulShowPage()),
             ),
-            (route) => true,
+            (route) => false,
           );
         },
         child: Row(
