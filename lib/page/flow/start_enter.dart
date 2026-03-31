@@ -52,8 +52,9 @@ class _StartEnterState extends State<StartEnter> {
       color: Colors.transparent,
       child: InkWell(
         borderRadius: .circular(60),
-        onTap: () {
+        onTap: () async {
           FlowController.pageIndex.value++;
+          await Future.delayed(Duration(milliseconds: 100));
         },
         child: Row(
           mainAxisAlignment: .center,

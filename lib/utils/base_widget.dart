@@ -2,6 +2,78 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:text/utils/util.dart';
 
+AlertDialog baseAlertDialog(context, text, closeText, okText) => AlertDialog(
+  backgroundColor: background.last,
+  title: Center(
+    child: SizedBox(
+      width: 120,
+      child: Image.asset('assets/images/Daily Tarot.png'),
+    ),
+  ),
+  content: SizedBox(
+    height: 50,
+    child: Center(
+      child: Text(
+        text,
+        textAlign: .center,
+        style: TextStyle(
+          color: Colors.white,
+          fontSize: 15,
+          fontFamily: noto,
+          fontWeight: .w600,
+        ),
+      ),
+    ),
+  ),
+  actions: [
+    closeButton(context, closeText),
+    SizedBox(width: 10),
+    okButton(context, okText),
+  ],
+);
+
+Widget closeButton(context, closeText) => Material(
+  color: Colors.transparent,
+  child: Ink(
+    width: 110,
+    height: 40,
+    decoration: BoxDecoration(
+      borderRadius: .circular(12),
+      color: buttonColors.first,
+    ),
+    child: InkWell(
+      borderRadius: .circular(12),
+      onTap: () {
+        Navigator.pop(context, false);
+      },
+      child: Center(child: noto600Text(closeText, Colors.white, 15)),
+    ),
+  ),
+);
+
+Widget okButton(context, text) => Material(
+  color: Colors.transparent,
+  child: Ink(
+    width: 110,
+    height: 40,
+    decoration: BoxDecoration(
+      borderRadius: .circular(12),
+      gradient: LinearGradient(
+        colors: buttonColors,
+        begin: .topLeft,
+        end: .bottomRight,
+      ),
+    ),
+    child: InkWell(
+      borderRadius: .circular(12),
+      onTap: () {
+        Navigator.pop(context, true);
+      },
+      child: Center(child: noto600Text(text, Colors.yellow.shade400, 15)),
+    ),
+  ),
+);
+
 Widget baseFiled(context, conroller, label, valid) => TextFormField(
   controller: conroller,
   style: TextStyle(
@@ -13,7 +85,7 @@ Widget baseFiled(context, conroller, label, valid) => TextFormField(
   textAlignVertical: .center,
   cursorColor: Colors.white,
   inputFormatters: [
-    FilteringTextInputFormatter.deny(RegExp(' ')) // 공백 입력 불가
+    FilteringTextInputFormatter.deny(RegExp(' ')), // 공백 입력 불가
   ],
   onTapUpOutside: (event) {
     FocusScope.of(context).unfocus();
