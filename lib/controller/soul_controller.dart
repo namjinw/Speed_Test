@@ -13,6 +13,8 @@ class SoulController {
 
     await getMoon();
     await CardController.getSoulCard();
+    await CardController.getFruitCard();
+    await CardController.getLoveCard();
   }
 
   static Future<void> getMoon() async {

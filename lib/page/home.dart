@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:text/controller/soul_controller.dart';
+import 'package:text/page/fruit.dart';
+import 'package:text/page/love.dart';
 import 'package:text/page/moon.dart';
 import 'package:text/page/soul.dart';
 import 'package:text/utils/base_widget.dart';
@@ -173,6 +175,7 @@ class _HomePageState extends State<HomePage> {
 
   Widget tarotCard(TarotType type) {
     final img = type == .fruit ? 'fruit' : 'love';
+    final page = type == .fruit ? FruitPage() : LovePage();
 
     return Container(
       width: 200,
@@ -192,7 +195,25 @@ class _HomePageState extends State<HomePage> {
               color: Colors.transparent,
               child: InkWell(
                 onTap: () async {
-                  await SoulController.message('아직 준비중인 기능입니다!');
+                  Navigator.pushAndRemoveUntil(
+                    context,
+                    PageRouteBuilder(
+                      pageBuilder: (context, animation, secondaryAnimation) =>
+                          ScaleTransition(
+                            scale: Tween<double>(begin: 1.1, end: 1).animate(
+                              CurvedAnimation(
+                                parent: animation,
+                                curve: Curves.easeOutCubic,
+                              ),
+                            ),
+                            child: FadeTransition(
+                              opacity: animation,
+                              child: page,
+                            ),
+                          ),
+                    ),
+                    (route) => true,
+                  );
                 },
               ),
             ),
