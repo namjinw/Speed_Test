@@ -75,10 +75,11 @@ class _BirthTimeEnterState extends State<BirthTimeEnter> {
     color: Colors.transparent,
     child: InkWell(
       borderRadius: .circular(42),
-      onTap: () {
+      onTap: () async {
         FlowController.user.value = FlowController.user.value.getDate(
           minute: value,
         );
+        await FlowController.saveUser(FlowController.user.value);
         if (FlowController.backIndex != null) {
           FlowController.back();
           return;

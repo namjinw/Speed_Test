@@ -19,7 +19,7 @@ class _AgeEnterState extends State<AgeEnter> {
     text: FlowController.user.value.age == null ? '' : FlowController.user.value.age.toString(),
   );
 
-  void valid(String text) {
+  Future<void> valid(String text) async {
     if (text.isEmpty) {
       ShowSnackBar(context, Icons.error_outline, '나이를 입력해주세요!');
       return;
@@ -35,6 +35,7 @@ class _AgeEnterState extends State<AgeEnter> {
     }
 
     FlowController.user.value.age = int.parse(text);
+    await FlowController.saveUser(FlowController.user.value);
 
     if (FlowController.backIndex != null) {
       FlowController.back();

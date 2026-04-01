@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:text/controller/card_controller.dart';
+import 'package:text/controller/flow_controller.dart';
 
 class SoulController {
   static ValueNotifier<int?> moon = ValueNotifier(null);
@@ -11,6 +12,7 @@ class SoulController {
   static Future<void> init() async {
     prefs = await SharedPreferences.getInstance();
 
+    await FlowController.getInfo();
     await getMoon();
     await CardController.getSoulCard();
     await CardController.getFruitCard();

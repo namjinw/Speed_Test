@@ -37,8 +37,9 @@ class _GenderEnterState extends State<GenderEnter> {
     color: Colors.transparent,
     child: InkWell(
       borderRadius: .circular(16),
-      onTap: () {
+      onTap: () async {
         FlowController.user.value.gender = gender;
+        await FlowController.saveUser(FlowController.user.value);
 
         if (FlowController.backIndex != null) {
           FlowController.back();

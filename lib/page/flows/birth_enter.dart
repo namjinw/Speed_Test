@@ -93,7 +93,7 @@ class _BirthEnterState extends State<BirthEnter> {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: () {
+        onTap: () async {
           if (days.year != (now.year - FlowController.user.value.age!.toInt() + 1)) {
             ShowSnackBar(context, Icons.calendar_today, '태어난 년도가 다릅니다!');
             return;
@@ -103,6 +103,7 @@ class _BirthEnterState extends State<BirthEnter> {
             return;
           }
           FlowController.user.value.birth = days;
+          await FlowController.saveUser(FlowController.user.value);
           if (FlowController.backIndex != null) {
             FlowController.back();
             return;

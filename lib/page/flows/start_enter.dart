@@ -1,6 +1,9 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:text/controller/flow_controller.dart';
+import 'package:text/model/user.dart';
 import 'package:text/utils/base_widget.dart';
 import 'package:text/utils/util.dart';
 
@@ -45,7 +48,27 @@ class _StartEnterState extends State<StartEnter> {
       color: Colors.transparent,
       child: InkWell(
         borderRadius: .circular(55),
-        onTap: () {
+        onTap: () async {
+          final bool empty = FlowController.user.value.isEmpty;
+          print(empty);
+
+          if (!empty) {
+            final bool success = await showDialog(
+              context: context,
+              builder: (context) => baseAlertDialog(
+                context,
+                '이전에 입력하던 정보가 있습니다. 이어서 하시겠습니까?',
+                '새로하기',
+                '이어하기',
+              ),
+            );
+
+            if (success) {
+              await FlowController.getPageIndex();
+              return;
+            }
+          }
+          FlowController.user.value = User.empty();
           FlowController.pageIndex.value++;
         },
         child: Row(

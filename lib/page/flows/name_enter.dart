@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:text/controller/flow_controller.dart';
+import 'package:text/model/user.dart';
 import 'package:text/utils/base_widget.dart';
 import 'package:text/utils/util.dart';
 
@@ -12,11 +13,23 @@ class NameEnter extends StatefulWidget {
 }
 
 class _NameEnterState extends State<NameEnter> {
-  final TextEditingController name = TextEditingController(
-    text: FlowController.user.value.name,
-  );
+  late final TextEditingController name;
 
-  void valid(String text) {
+  @override
+  void initState() {
+    super.initState();
+    name = TextEditingController(
+      text: FlowController.user.value.name
+    );
+  }
+
+  @override
+  void dispose() {
+    name.dispose();
+    super.dispose();
+  }
+
+  Future<void> valid(String text) async {
     if (text.isEmpty) {
       ShowSnackBar(context, Icons.error_outline, '이름을 입력해주세요!');
       return;
@@ -27,6 +40,8 @@ class _NameEnterState extends State<NameEnter> {
     }
 
     FlowController.user.value.name = text;
+    await FlowController.saveUser(FlowController.user.value);
+
 
     if (FlowController.backIndex != null) {
       FlowController.back();

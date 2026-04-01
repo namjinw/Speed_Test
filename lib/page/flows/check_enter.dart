@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
@@ -16,7 +18,7 @@ class CheckEnter extends StatefulWidget {
 }
 
 class _CheckEnterState extends State<CheckEnter> {
-  User get user => FlowController.user.value;
+  User get user => FlowController.user.value!;
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +39,18 @@ class _CheckEnterState extends State<CheckEnter> {
             ],
           ),
           check(4, '${DateFormat('생일 : yyyy.MM.dd').format(user.birth)}'),
-          check(5, '${DateFormat('태어난 시간 : HH:mm').format(user.birth)}'),
+          Row(
+            children: [
+              Expanded(
+                child: check(
+                  5,
+                  '${DateFormat('태어난 시간 : HH:mm').format(user.birth)}',
+                ),
+              ),
+              SizedBox(width: 15),
+              SizedBox(width: 50, child: profileCheck(6)),
+            ],
+          ),
           SizedBox(height: 20),
           button(),
         ],
@@ -108,10 +121,30 @@ class _CheckEnterState extends State<CheckEnter> {
     ),
   );
 
+  Widget profileCheck(page) => GestureDetector(
+    onTap: () {
+      FlowController.pageIndex.value = page;
+      FlowController.backIndex = 7;
+    },
+    child: Container(
+      height: 50,
+      clipBehavior: .hardEdge,
+      decoration: BoxDecoration(
+        shape: .circle,
+        border: .all(width: pixel(context).clamp(1.2, 1.5), color: Colors.white.withAlpha(180)),
+        image: DecorationImage(
+          image: user.profile.startsWith('assets')
+              ? AssetImage(user.profile)
+              : FileImage(File(user.profile)),
+        ),
+      ),
+    ),
+  );
+
   Widget check(page, text, {userIcon = false}) => GestureDetector(
     onTap: () {
       FlowController.pageIndex.value = page;
-      FlowController.backIndex = 6;
+      FlowController.backIndex = 7;
     },
     child: Container(
       width: sizew(context),
@@ -120,7 +153,10 @@ class _CheckEnterState extends State<CheckEnter> {
       alignment: .centerLeft,
       decoration: BoxDecoration(
         borderRadius: .circular(55),
-        border: .all(width: pixel(context).clamp(1.2, 1.5), color: Colors.white.withAlpha(180)),
+        border: .all(
+          width: pixel(context).clamp(1.2, 1.5),
+          color: Colors.white.withAlpha(180),
+        ),
       ),
       child: userIcon
           ? SvgPicture.asset(

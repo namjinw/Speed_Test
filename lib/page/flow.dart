@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:text/controller/flow_controller.dart';
+import 'package:text/model/user.dart';
 import 'package:text/page/flows/age_enter.dart';
 import 'package:text/page/flows/birth_enter.dart';
 import 'package:text/page/flows/birth_time_enter.dart';
 import 'package:text/page/flows/check_enter.dart';
 import 'package:text/page/flows/gender_enter.dart';
 import 'package:text/page/flows/name_enter.dart';
+import 'package:text/page/flows/profile_enter.dart';
 import 'package:text/page/flows/start_enter.dart';
 import 'package:text/utils/base_widget.dart';
 import 'package:text/utils/util.dart';
+
+import '../controller/soul_controller.dart';
 
 class FlowPage extends StatefulWidget {
   const FlowPage({super.key});
@@ -27,6 +32,7 @@ class _FlowPageState extends State<FlowPage> {
     '성별을 선택해주세요.',
     '태어난 날짜를 입력해주세요.',
     '태어난 시간을 입력해주세요.',
+    '프로필 이미지를 선택해주세요.',
     '입력한 정보가 맞는지 확인해주세요.',
   ];
 
@@ -75,11 +81,27 @@ class _FlowPageState extends State<FlowPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      resizeToAvoidBottomInset: false,
-      extendBodyBehindAppBar: true,
-      body: back(),
+    return PopScope(
+      canPop: false, // 뒤로 가기 X
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return; // 이미 pop 되었다면 무시
+        // 뒤로 가기 시 작동하는 함수?
+        final bool success = await showDialog(
+          context: context,
+          builder: (context) =>
+              baseAlertDialog(context, '정말 종료하시겠습니까?', '닫기', '종료하기'),
+        );
+
+        if (!success) return;
+
+        SystemNavigator.pop(); // 앱 자체 닫기
+      },
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        resizeToAvoidBottomInset: false,
+        extendBodyBehindAppBar: true,
+        body: back(),
+      ),
     );
   }
 
@@ -116,21 +138,32 @@ class _FlowPageState extends State<FlowPage> {
     left: 0,
     right: 0,
     child: IgnorePointer(
-      ignoring: value == 0 || value == 6 ? true : false,
+      ignoring: value == 0 || value == 7 ? true : false,
       child: AnimatedOpacity(
-        opacity: value == 0 || value == 6 ? 0 : 1,
+        opacity: value == 0 || value == 7 ? 0 : 1,
         duration: Duration(milliseconds: 150),
         child: Row(
           spacing: 10,
           mainAxisAlignment: .center,
-          children: FlowController.backIndex != null ? [
-            button('돌아가기', () => FlowController.back(), false),
-          ] : [
-            button('이전', () => FlowController.pageIndex.value--, true),
-            value == 5
-                ? button('잘 모르겠어요', () => FlowController.pageIndex.value++, false)
-                : SizedBox(),
-          ],
+          children: FlowController.backIndex != null
+              ? [button('돌아가기', () => FlowController.back(), false)]
+              : [
+                  button('이전', () => FlowController.pageIndex.value--, true),
+                  value == 5
+                      ? button(
+                          '잘 모르겠어요',
+                          () => FlowController.pageIndex.value++,
+                          false,
+                        )
+                      : SizedBox(),
+                  value == 6
+                      ? button(
+                          '넘어가기',
+                          () => FlowController.pageIndex.value++,
+                          false,
+                        )
+                      : SizedBox(),
+                ],
         ),
       ),
     ),
@@ -180,7 +213,7 @@ class _FlowPageState extends State<FlowPage> {
     bottom: 0,
     child: SafeArea(
       child: Opacity(
-        opacity: value == 0 || value == 6 ? 0 : 1,
+        opacity: value == 0 || value == 6 || value == 7 ? 0 : 1,
         child: Container(
           height: 8,
           color: Colors.white.withAlpha(150),
@@ -211,7 +244,8 @@ class _FlowPageState extends State<FlowPage> {
       GenderEnter(),
       BirthEnter(),
       BirthTimeEnter(),
-      CheckEnter()
+      ProfileEnter(),
+      CheckEnter(),
     ];
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
