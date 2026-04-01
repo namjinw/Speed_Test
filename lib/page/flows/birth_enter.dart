@@ -94,8 +94,12 @@ class _BirthEnterState extends State<BirthEnter> {
       color: Colors.transparent,
       child: InkWell(
         onTap: () {
-          if (days.year != (now.year - FlowController.user.value.age!.toInt())) {
+          if (days.year != (now.year - FlowController.user.value.age!.toInt() + 1)) {
             ShowSnackBar(context, Icons.calendar_today, '태어난 년도가 다릅니다!');
+            return;
+          }
+          if (days.isAfter(now)) {
+            ShowSnackBar(context, Icons.calendar_month, '생년월일은 오늘 이후 날짜로 선택하면 안됩니다!');
             return;
           }
           FlowController.user.value.birth = days;

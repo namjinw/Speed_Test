@@ -36,7 +36,7 @@ class _CheckEnterState extends State<CheckEnter> {
               SizedBox(width: 50, child: check(3, '', userIcon: true)),
             ],
           ),
-          check(4, '${DateFormat('생일 : yyyy:MM:dd').format(user.birth)}'),
+          check(4, '${DateFormat('생일 : yyyy.MM.dd').format(user.birth)}'),
           check(5, '${DateFormat('태어난 시간 : HH:mm').format(user.birth)}'),
           SizedBox(height: 20),
           button(),
@@ -69,6 +69,12 @@ class _CheckEnterState extends State<CheckEnter> {
       child: InkWell(
         borderRadius: .circular(55),
         onTap: () async {
+          final now = DateTime.now();
+          if ((now.year - user.age!.toInt() + 1) != user.birth.year) {
+            ShowSnackBar(context, Icons.calendar_today, '태어난 년도가 다릅니다!');
+            return;
+          }
+
           final bool success = await showDialog(
             context: context,
             builder: (context) =>
