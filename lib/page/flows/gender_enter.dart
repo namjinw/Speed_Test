@@ -54,7 +54,7 @@ class _GenderEnterState extends State<GenderEnter> {
         decoration: BoxDecoration(
           color: user.gender == gender ? Colors.white : Colors.transparent,
           borderRadius: .circular(16),
-          border: .all(width: 1, color: Colors.white.withAlpha(180)),
+          border: .all(width: pixel(context).clamp(1.2, 1.5), color: Colors.white.withAlpha(180)),
         ),
         duration: Duration(milliseconds: 200),
         child: SvgPicture.asset(

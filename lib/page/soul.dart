@@ -157,7 +157,7 @@ class _SoulPageState extends State<SoulPage> {
         height: 50,
         decoration: BoxDecoration(
           borderRadius: .circular(50),
-          border: .all(width: 1, color: Colors.white.withAlpha(160)),
+          border: .all(width: pixel(context).clamp(1.2, 1.5), color: Colors.white.withAlpha(150)),
         ),
         padding: .symmetric(horizontal: 20),
         child: Row(

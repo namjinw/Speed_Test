@@ -36,7 +36,7 @@ class _CheckEnterState extends State<CheckEnter> {
               SizedBox(width: 50, child: check(3, '', userIcon: true)),
             ],
           ),
-          check(4, '${DateFormat('태어난 날짜 : yyyy:MM:dd').format(user.birth)}'),
+          check(4, '${DateFormat('생일 : yyyy:MM:dd').format(user.birth)}'),
           check(5, '${DateFormat('태어난 시간 : HH:mm').format(user.birth)}'),
           SizedBox(height: 20),
           button(),
@@ -114,7 +114,7 @@ class _CheckEnterState extends State<CheckEnter> {
       alignment: .centerLeft,
       decoration: BoxDecoration(
         borderRadius: .circular(55),
-        border: .all(width: 1, color: Colors.white.withAlpha(180)),
+        border: .all(width: pixel(context).clamp(1.2, 1.5), color: Colors.white.withAlpha(180)),
       ),
       child: userIcon
           ? SvgPicture.asset(

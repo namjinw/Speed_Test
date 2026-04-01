@@ -120,11 +120,11 @@ Widget baseFlied(context, TextEditingController controller, label, valid) =>
         contentPadding: .symmetric(horizontal: 25, vertical: 16),
         focusedBorder: OutlineInputBorder(
           borderRadius: .circular(40),
-          borderSide: BorderSide(color: Colors.white, width: 1),
+          borderSide: BorderSide(color: Colors.white, width: pixel(context).clamp(1.2, 1.5)),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: .circular(40),
-          borderSide: BorderSide(color: Colors.white.withAlpha(180), width: 1),
+          borderSide: BorderSide(color: Colors.white.withAlpha(180), width: pixel(context).clamp(1.2, 1.5)),
         ),
       ),
     );

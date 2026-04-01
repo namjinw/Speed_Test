@@ -97,10 +97,10 @@ class _MoonPageState extends State<MoonPage> {
         decoration: BoxDecoration(
           border: .fromLTRB(
             bottom: BorderSide(
-              width: 1,
+              width: pixel(context).clamp(1.2, 1.5),
               color: index == 5
                   ? Colors.transparent
-                  : Colors.white.withAlpha(80),
+                  : Colors.white.withAlpha(50),
             ),
           ),
         ),

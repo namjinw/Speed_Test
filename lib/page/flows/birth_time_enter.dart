@@ -93,7 +93,7 @@ class _BirthTimeEnterState extends State<BirthTimeEnter> {
         decoration: BoxDecoration(
           borderRadius: .circular(42),
           border: .all(
-            width: 1,
+            width: pixel(context).clamp(1.2, 1.5),
             color: birth.minute == value ? Colors.white : Colors.transparent,
           ),
         ),
@@ -117,7 +117,7 @@ class _BirthTimeEnterState extends State<BirthTimeEnter> {
         height: size,
         decoration: BoxDecoration(
           borderRadius: .circular(size),
-          border: .all(color: Colors.white, width: 1),
+          border: .all(color: Colors.white, width: pixel(context).clamp(1.2, 1.5)),
         ),
         child: clockBody(),
       ),
@@ -141,7 +141,7 @@ class _BirthTimeEnterState extends State<BirthTimeEnter> {
       angle: angle,
       child: Container(
         width: size,
-        height: 1,
+        height: pixel(context).clamp(1.2, 1.5),
         padding: .symmetric(horizontal: 36),
         alignment: .centerRight,
         child: Container(width: size / 2 - 36, color: Colors.white),
@@ -186,7 +186,7 @@ class _BirthTimeEnterState extends State<BirthTimeEnter> {
             decoration: BoxDecoration(
               borderRadius: .circular(30),
               border: .all(
-                width: 1,
+                width: pixel(context).clamp(1.2, 1.5),
                 color: h == value ? Colors.white : Colors.transparent,
               ),
             ),
@@ -247,7 +247,7 @@ class _BirthTimeEnterState extends State<BirthTimeEnter> {
             color: timeChange == change
                 ? Colors.white.withAlpha(120)
                 : Colors.transparent,
-            width: 1,
+            width: pixel(context).clamp(1.2, 1.5),
           ),
           borderRadius: .circular(14),
         ),

@@ -6,6 +6,8 @@ import 'package:text/controller/soul_controller.dart';
 import 'package:text/page/home.dart';
 import 'package:text/utils/base_widget.dart';
 
+import '../../utils/util.dart';
+
 class SoulShowPage extends StatefulWidget {
   const SoulShowPage({super.key});
 
@@ -84,7 +86,7 @@ class _SoulShowPageState extends State<SoulShowPage> {
             height: 55,
             decoration: BoxDecoration(
               shape: .circle,
-              border: .all(color: Colors.white.withAlpha(120), width: 1),
+              border: .all(color: Colors.white.withAlpha(120), width: pixel(context).clamp(1.2, 1.5)),
             ),
             padding: .all(12),
             child: Stack(

@@ -15,7 +15,6 @@ void main() async {
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
   await SoulController.init();
-
   runApp(const DailyTarotApp());
 }
 

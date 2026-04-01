@@ -112,7 +112,7 @@ class _BirthEnterState extends State<BirthEnter> {
           height: 30,
           decoration: BoxDecoration(
               borderRadius: .circular(30),
-              border: .all(width: 1, color: selected ? Colors.white : Colors.transparent)
+              border: .all(width: pixel(context).clamp(1.2, 1.5), color: selected ? Colors.white : Colors.transparent)
           ),
           child: Center(
             child: NaNumText(
