@@ -103,7 +103,7 @@ class _BirthEnterState extends State<BirthEnter> {
       child: InkWell(
         onTap: () {
           if (value.year !=
-              (now.year - FlowController.user.value.age!.toInt())) {
+              (now.year - FlowController.user.value.age!.toInt()) + 1) {
             ShowSnackerBar(context, Icons.calendar_today, '태어난 년도가 다릅니다!');
             return;
           }
@@ -127,7 +127,7 @@ class _BirthEnterState extends State<BirthEnter> {
           decoration: BoxDecoration(
             borderRadius: .circular(35),
             border: .all(
-              width: 1,
+              width: pixel(context).clamp(1.2, 1.5),
               color: selected ? Colors.white : Colors.transparent,
             ),
           ),

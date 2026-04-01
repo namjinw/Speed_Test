@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:text/controller/soul_controller.dart';
 import 'package:text/page/daily_flow.dart';
 import 'package:text/utils/util.dart';
 
@@ -14,6 +15,8 @@ void main() async {
     ),
   );
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+
+  await SoulController.init();
 
   runApp(const MyApp());
 }

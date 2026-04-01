@@ -25,7 +25,7 @@ class _CheckEnterState extends State<CheckEnter> {
     return Positioned(
       left: 55,
       right: 55,
-      top: 320,
+      top: 315,
       child: Center(
         child: Column(
           mainAxisSize: .min,
@@ -34,12 +34,12 @@ class _CheckEnterState extends State<CheckEnter> {
             check(1, '이름 : ${user.name}'),
             Row(
               children: [
-                Expanded(child: check(2, '나이 ${user.age}세')),
+                Expanded(child: check(2, '나이 : ${user.age}세')),
                 SizedBox(width: 15),
                 SizedBox(width: 50, child: check(3, '', userIcon: true)),
               ],
             ),
-            check(4, '${DateFormat('생일 : yyyy:MM:dd').format(user.birth)}'),
+            check(4, '${DateFormat('생일 : yyyy.MM.dd').format(user.birth)}'),
             check(5, '${DateFormat('태어난 시간 : HH:mm').format(user.birth)}'),
             SizedBox(height: 35),
             button(),
@@ -127,7 +127,7 @@ class _CheckEnterState extends State<CheckEnter> {
           : noto600Text(text, Colors.white, 14),
       decoration: BoxDecoration(
         borderRadius: .circular(50),
-        border: .all(color: Colors.white.withAlpha(180), width: 1),
+        border: .all(color: Colors.white.withAlpha(180), width: pixel(context).clamp(1.2, 1.3)),
       ),
     ),
   );

@@ -62,7 +62,7 @@ class _GenderEnterState extends State<GenderEnter> {
         decoration: BoxDecoration(
           borderRadius: .circular(16),
           color: user.gender == gender ? Colors.white : Colors.transparent,
-          border: .all(width: 1, color: Colors.white.withAlpha(200)),
+          border: .all(width: pixel(context).clamp(1.2, 1.5), color: Colors.white.withAlpha(200)),
         ),
         child: SvgPicture.asset(
           'assets/icons/${gender == 'F' ? 'fe' : ''}male.svg',

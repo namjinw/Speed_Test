@@ -36,6 +36,8 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter_svg: ^2.2.4
   intl: ^0.20.2
+  shared_preferences: ^2.2.4
+  url_launcher: ^6.3.2
 
 dev_dependencies:
   flutter_test:
@@ -54,9 +56,11 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   assets:
+    - assets/data/
     - assets/fonts/
     - assets/icons/
     - assets/images/
+    - assets/images/tarot_cards/
 
   fonts:
     - family: NotoSanKR

@@ -2,6 +2,41 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:text/utils/util.dart';
 
+Dialog baseDialog(context, text, closeText) => Dialog(
+  constraints: BoxConstraints(
+    maxWidth: 200
+  ),
+  backgroundColor: Colors.transparent,
+  child: Container(
+    height: 250,
+    padding: .symmetric(vertical: 30, horizontal: 15),
+    decoration: BoxDecoration(
+      borderRadius: .circular(16),
+      gradient: LinearGradient(colors: background, begin: .topCenter, end: .bottomCenter),
+    ),
+    child: Column(
+      mainAxisAlignment: .spaceBetween,
+      children: [
+        SizedBox(
+          width: 120,
+          child: Image.asset('assets/images/Daily Tarot.png'),
+        ),
+        Text(
+          text,
+          textAlign: .center,
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 15,
+            fontFamily: noto,
+            fontWeight: .w600,
+          ),
+        ),
+        closeButton(context, closeText)
+      ],
+    ),
+  ),
+);
+
 AlertDialog baseAlertDialog(context, text, closeText, okText) => AlertDialog(
   backgroundColor: background.last,
   title: Center(
@@ -106,11 +141,11 @@ Widget baseFiled(context, conroller, label, valid) => TextFormField(
     contentPadding: .symmetric(horizontal: 20, vertical: 15),
     focusedBorder: OutlineInputBorder(
       borderRadius: .circular(50),
-      borderSide: BorderSide(width: 1, color: Colors.white),
+      borderSide: BorderSide(width: pixel(context).clamp(1.2, 1.3), color: Colors.white),
     ),
     enabledBorder: OutlineInputBorder(
       borderRadius: .circular(50),
-      borderSide: BorderSide(width: 1, color: Colors.white.withAlpha(180)),
+      borderSide: BorderSide(width: pixel(context).clamp(1.2, 1.3), color: Colors.white.withAlpha(180)),
     ),
   ),
 );
