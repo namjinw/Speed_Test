@@ -2,14 +2,73 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:job/util/util.dart';
 
+AlertDialog baseAlertDialog(context, text, closeText, okText) => AlertDialog(
+  backgroundColor: background.first.withAlpha(210),
+  title: Center(
+    child: SizedBox(
+      width: 130,
+      child: Image.asset('assets/images/Daily Tarot.png'),
+    ),
+  ),
+  content: Padding(
+    padding: .symmetric(horizontal: 10),
+    child: Column(
+      mainAxisSize: .min,
+      mainAxisAlignment: .center,
+      children: [
+        Text(
+          text,
+          textAlign: .center,
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 18,
+            fontWeight: .w600,
+            fontFamily: noto,
+          ),
+        ),
+      ],
+    ),
+  ),
+  actionsAlignment: .center,
+  actions: [
+    alertButton(context, closeText, false),
+    SizedBox(width: 10),
+    alertButton(context, okText, true),
+  ],
+);
+
+Widget alertButton(context, text, success) => Container(
+  width: 100,
+  height: 45,
+  decoration: BoxDecoration(
+    color: success ? buttonColor.first : background.last,
+    borderRadius: .circular(8),
+    boxShadow: [
+      BoxShadow(
+        color: buttonColor.first.withAlpha(80),
+        offset: Offset(0, 8),
+        blurRadius: 8,
+      ),
+    ],
+  ),
+  child: Material(
+    color: Colors.transparent,
+    child: InkWell(
+      borderRadius: .circular(8),
+      onTap: () {
+        Navigator.pop(context, success);
+      },
+      child: Center(child: noto600Text(text, Colors.white, 15)),
+    ),
+  ),
+);
+
 Widget baseFiled(context, TextEditingController controller, label, valid) =>
     TextFormField(
       onTapUpOutside: (event) {
         FocusScope.of(context).unfocus();
       },
-      inputFormatters: [
-        FilteringTextInputFormatter.deny(RegExp(' '))
-      ],
+      inputFormatters: [FilteringTextInputFormatter.deny(RegExp(' '))],
       onEditingComplete: () {
         valid();
         FocusScope.of(context).unfocus();

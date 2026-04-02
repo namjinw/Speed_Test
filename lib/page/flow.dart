@@ -5,6 +5,7 @@ import 'package:job/page/flow/age_enter.dart';
 import 'package:job/page/flow/birth_enter.dart';
 import 'package:job/page/flow/birth_time_enter.dart';
 import 'package:job/page/flow/blood_enter.dart';
+import 'package:job/page/flow/check_enter.dart';
 import 'package:job/page/flow/gender_enter.dart';
 import 'package:job/page/flow/name_enter.dart';
 import 'package:job/page/flow/profile.dart';
@@ -122,19 +123,35 @@ class _FlowPageState extends State<FlowPage> {
         opacity: value == 0 || value == 8 ? 0 : 1,
         child: Row(
           mainAxisAlignment: .center,
-          children: [button(() => FlowController.pageIndex.value--, '이전')],
+          children: FlowController.backIndex != null
+              ? [button(() => FlowController.back(), '돌아가기', false)]
+              : [
+                  button(() => FlowController.pageIndex.value--, '이전', true),
+                  value == 7
+                      ? button(
+                          () => FlowController.pageIndex.value++,
+                          '잘 모르겠어요',
+                          false,
+                        )
+                      : SizedBox(),
+                ],
         ),
       ),
     ),
   );
 
-  Widget button(ontap, text) => Material(
+  Widget button(ontap, text, iconleft) => Material(
     color: Colors.transparent,
     child: InkWell(
       borderRadius: .circular(40),
       onTap: ontap,
       child: Container(
-        padding: .only(left: 15, right: 28, top: 12, bottom: 12),
+        padding: .only(
+          left: iconleft ? 15 : 28,
+          right: iconleft ? 28 : 15,
+          top: 12,
+          bottom: 12,
+        ),
         decoration: BoxDecoration(
           color: Colors.white.withAlpha(15),
           borderRadius: .circular(40),
@@ -142,8 +159,19 @@ class _FlowPageState extends State<FlowPage> {
         child: Row(
           mainAxisAlignment: .center,
           children: [
-            SvgPicture.asset('assets/icons/arrow.svg', width: 30),
+            iconleft
+                ? SvgPicture.asset('assets/icons/arrow.svg', width: 30)
+                : SizedBox(),
             noto600Text(text, Colors.white, 18),
+            !iconleft
+                ? Transform.flip(
+                    flipX: true,
+                    child: SvgPicture.asset(
+                      'assets/icons/arrow.svg',
+                      width: 30,
+                    ),
+                  )
+                : SizedBox(),
           ],
         ),
       ),
@@ -188,6 +216,7 @@ class _FlowPageState extends State<FlowPage> {
       const BloodEnter(),
       const BirthEnter(),
       const BirthTimeEnter(),
+      const CheckEnter(),
     ];
 
     WidgetsBinding.instance.addPostFrameCallback((_) {

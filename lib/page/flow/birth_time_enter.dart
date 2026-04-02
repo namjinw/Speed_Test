@@ -39,15 +39,74 @@ class _BirthTimeEnterState extends State<BirthTimeEnter> {
   @override
   Widget build(BuildContext context) {
     return Positioned(
-      left: 50,
-      right: 50,
+      left: 30,
+      right: 30,
       top: 300,
       child: Column(
         mainAxisAlignment: .center,
-        children: [title(), SizedBox(height: 25), clock()],
+        children: [
+          title(),
+          SizedBox(height: 25),
+          clock(),
+          SizedBox(height: 30),
+          minute(),
+        ],
       ),
     );
   }
+
+  Widget minute() => IgnorePointer(
+    ignoring: timeChange ? false : true,
+    child: AnimatedOpacity(
+      opacity: timeChange ? 1 : 0,
+      duration: Duration(milliseconds: 200),
+      child: Column(
+        children: [
+          nanumText('분을 선택해주세요.', Colors.white, 20),
+          SizedBox(height: 12),
+          Row(
+            mainAxisAlignment: .spaceBetween,
+            children: .generate(6, (index) => minuteItem(index * 10)),
+          ),
+        ],
+      ),
+    ),
+  );
+
+  Widget minuteItem(value) => Material(
+    color: Colors.transparent,
+    child: InkWell(
+      borderRadius: .circular(45),
+      onTap: () async {
+        FlowController.user.value = FlowController.user.value.setDate(
+          minute: value,
+        );
+        setState(() {});
+
+        await FlowController.saveUser();
+
+        if (FlowController.backIndex != null) {
+          FlowController.back();
+          return;
+        }
+
+        FlowController.pageIndex.value++;
+      },
+      child: AnimatedContainer(
+        duration: Duration(milliseconds: 200),
+        height: 45,
+        width: 45,
+        decoration: BoxDecoration(
+          shape: .circle,
+          border: .all(
+            width: pixel(context).clamp(1.2, 1.3),
+            color: value == birth.minute ? Colors.white : Colors.transparent,
+          ),
+        ),
+        child: Center(child: nanum600Text('${value}', Colors.white, 22)),
+      ),
+    ),
+  );
 
   Widget clock() => IgnorePointer(
     ignoring: timeChange ? true : false,
@@ -71,15 +130,80 @@ class _BirthTimeEnterState extends State<BirthTimeEnter> {
 
   Widget clockBody() => Stack(
     alignment: .center,
-    children: [CircleAvatar(backgroundColor: Colors.white, radius: 3.5), numbers()],
+    children: [
+      CircleAvatar(backgroundColor: Colors.white, radius: 3.5),
+      hand(),
+      numbers(),
+    ],
   );
 
-  Widget numbers() => Stack(children: .generate(12, (index) {
-    final number = index == 0 ? 12 : index;
-    final angle = -(math.pi / 2) + index * (math.pi * 2 / 12);
+  Widget hand() {
+    final h = birth.hour % 12 == 0 ? 12 : birth.hour % 12;
+    final angle = (h / 12) * math.pi * 2 - math.pi / 2;
 
-    return SizedBox();
-  },),);
+    return Transform.rotate(
+      angle: angle,
+      child: Container(
+        height: pixel(context).clamp(1.2, 1.3),
+        padding: .symmetric(horizontal: 33),
+        width: size,
+        alignment: .centerRight,
+        child: Container(width: size / 2 - 36, color: Colors.white),
+      ),
+    );
+  }
+
+  Widget numbers() => Stack(
+    children: .generate(12, (index) {
+      final number = index == 0 ? 12 : index;
+      final angle = -(math.pi / 2) + index * (math.pi * 2 / 12);
+      final center = size / 2 - 18;
+      final radius = size / 2 - 18;
+
+      final double x = radius + center * math.cos(angle);
+      final double y = radius + center * math.sin(angle);
+
+      return numberItem(number, x, y);
+    }),
+  );
+
+  Widget numberItem(number, double x, double y) {
+    final h = birth.hour % 12 == 0 ? 12 : birth.hour % 12;
+    final newHour = isAm
+        ? (number == 12 ? 0 : number)
+        : (number == 12 ? 12 : number + 12);
+
+    return Positioned(
+      left: x - 1.5,
+      top: y - 1.5,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: .circular(34),
+          onTap: () {
+            FlowController.user.value = FlowController.user.value.setDate(
+              hour: newHour,
+            );
+            timeChange = true;
+            setState(() {});
+          },
+          child: AnimatedContainer(
+            width: 35,
+            height: 35,
+            duration: Duration(milliseconds: 200),
+            decoration: BoxDecoration(
+              shape: .circle,
+              border: .all(
+                width: pixel(context).clamp(1.2, 1.3),
+                color: number == h ? Colors.white : Colors.transparent,
+              ),
+            ),
+            child: Center(child: nanum600Text('${number}', Colors.white, 17)),
+          ),
+        ),
+      ),
+    );
+  }
 
   Widget title() => Row(
     mainAxisAlignment: .center,

@@ -65,16 +65,10 @@ class _BirthEnterState extends State<BirthEnter> {
     return AnimatedSwitcher(
       duration: Duration(milliseconds: 500),
       transitionBuilder: (child, animation) => SlideTransition(
-        position:
-        Tween<Offset>(
+        position: Tween<Offset>(
           begin: Offset(0, 0.08),
           end: Offset(0, 0),
-        ).animate(
-          CurvedAnimation(
-            parent: animation,
-            curve: Curves.easeOut,
-          ),
-        ),
+        ).animate(CurvedAnimation(parent: animation, curve: Curves.easeOut)),
         child: FadeTransition(opacity: animation, child: child),
       ),
       child: Container(
@@ -85,7 +79,7 @@ class _BirthEnterState extends State<BirthEnter> {
           padding: .zero,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 7,
-            mainAxisSpacing: 5
+            mainAxisSpacing: 5,
           ),
           children: .generate(days.length, (index) => dayItem(days[index])),
         ),
@@ -105,17 +99,26 @@ class _BirthEnterState extends State<BirthEnter> {
       child: InkWell(
         borderRadius: .circular(50),
         onTap: () async {
-
-          if (value.year != (now.year - FlowController.user.value.age!)) {
-            ShowSanckerBar(context, Icons.calendar_today, '태어난 년도가 ${ now.year - FlowController.user.value.age!}년 입니다!');
+          if (value.year != (now.year - FlowController.user.value.age! + 1)) {
+            ShowSanckerBar(
+              context,
+              Icons.calendar_today,
+              '태어난 년도가 ${now.year - FlowController.user.value.age! + 1}년 입니다!',
+            );
             return;
           }
           if (value.isAfter(now)) {
-            ShowSanckerBar(context, Icons.calendar_today, '오늘 보다 이전 날짜를 선택해주세요!');
+            ShowSanckerBar(
+              context,
+              Icons.calendar_today,
+              '오늘 보다 이전 날짜를 선택해주세요!',
+            );
             return;
           }
 
-          FlowController.user.value = FlowController.user.value.setDate(day: value.day);
+          FlowController.user.value = FlowController.user.value.setDate(
+            day: value.day,
+          );
           await FlowController.saveUser();
 
           if (FlowController.backIndex != null) {
