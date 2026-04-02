@@ -44,7 +44,7 @@ class _FlowPageState extends State<FlowPage> {
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await Future.delayed(Duration(milliseconds: 500));
+      await Future.delayed(Duration(seconds: 1));
 
       showMoon = true;
       setState(() {});

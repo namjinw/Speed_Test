@@ -25,7 +25,7 @@ class _StartEnterState extends State<StartEnter> {
   }
 
   Widget button() => IgnorePointer(
-    ignoring: FlowController.pageIndex.value == 1 ? false : true,
+    ignoring: FlowController.pageIndex.value == 0 ? false : true,
     child: Container(
       width: 195,
       height: 60,
