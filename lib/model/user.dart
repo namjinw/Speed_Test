@@ -12,7 +12,7 @@ class User {
     required this.age,
     required this.gender,
     required this.birth,
-    this.profile = 'assets/images/daily_profile.png'
+    this.profile = 'assets/images/daily_profile.png',
   });
 
   User getDate({int? year, int? month, int? day, int? hour, int? minute}) =>
@@ -58,6 +58,6 @@ class User {
       9,
       0,
     ),
-    profile: 'assets/images/daily_profile.png'
+    profile: 'assets/images/daily_profile.png',
   );
 }

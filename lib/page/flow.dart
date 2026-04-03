@@ -48,6 +48,7 @@ class _FlowPageState extends State<FlowPage> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
+
       await Future.delayed(Duration(milliseconds: 1200));
 
       showMoon = true;
@@ -156,13 +157,13 @@ class _FlowPageState extends State<FlowPage> {
                           false,
                         )
                       : SizedBox(),
-                  value == 6
-                      ? button(
-                          '넘어가기',
-                          () => FlowController.pageIndex.value++,
-                          false,
-                        )
-                      : SizedBox(),
+            value == 6
+                ? button(
+              '넘어가기',
+                  () => FlowController.pageIndex.value++,
+              false,
+            )
+                : SizedBox()
                 ],
         ),
       ),

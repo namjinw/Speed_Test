@@ -30,7 +30,8 @@ class _ProfileEnterState extends State<ProfileEnter> {
 
     if (file != null) {
       FlowController.user.value.profile = file.path;
-      FlowController.saveUser(user);
+      await FlowController.saveUser(user);
+      FlowController.pageIndex.value++;
       setState(() {});
     }
 

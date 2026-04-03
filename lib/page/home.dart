@@ -1,10 +1,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:text/controller/card_controller.dart';
 import 'package:text/controller/soul_controller.dart';
+import 'package:text/model/tarot_card.dart';
 import 'package:text/page/fruit.dart';
 import 'package:text/page/love.dart';
 import 'package:text/page/moon.dart';
 import 'package:text/page/soul.dart';
+import 'package:text/page/widget/soul_history.dart';
 import 'package:text/utils/base_widget.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -42,7 +46,81 @@ class _HomePageState extends State<HomePage> {
     ),
   );
 
-  Widget overlay() => Stack(children: [content(), moon()]);
+  Widget overlay() => Stack(children: [content(), moon(), cardHistory()]);
+
+  Widget cardHistory() {
+    final cards = CardController.saveCardList;
+
+    return Positioned(
+      right: 20,
+      bottom: 50,
+      child: GestureDetector(
+        onDoubleTap: () {},
+        child: Container(
+          width: 60,
+          height: 60,
+          clipBehavior: .none,
+          decoration: BoxDecoration(
+            color: Colors.white.withAlpha(100),
+            shape: .circle
+          ),
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              borderRadius: .circular(60),
+              onTap: () {
+                if (cards.isEmpty) {
+                  ShowSnackBar(
+                    context,
+                    Icons.notifications_active_outlined,
+                    '아직 소울 카드 기록이 없습니다.',
+                  );
+                  return;
+                }
+
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  PageRouteBuilder(
+                    pageBuilder: (context, animation, secondaryAnimation) =>
+                        FadeTransition(
+                          opacity: animation,
+                          child: SoulHistory(),
+                        ),
+                  ),
+                  (route) => true,
+                );
+              },
+              child: Stack(
+                alignment: .center,
+                children: [
+                  Align(
+                    child: SvgPicture.asset('assets/icons/history.svg', width: 30,),
+                    alignment: .center,
+                  ),
+                  ...List.generate(
+                    cards.length,
+                    (index) => cardItem(cards[index], index * 10),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget cardItem(TarotCard e, double y) => Positioned(
+    bottom: y - 180,
+    left: - sizew(context) / 2 + 50,
+    child: Hero(
+      tag: e.number,
+      child: Container(
+        width: 80,
+        child: Image.asset('assets/images/tarot_card_back.png'),
+      ),
+    ),
+  );
 
   Widget content() => SingleChildScrollView(
     physics: RangeMaintainingScrollPhysics(),

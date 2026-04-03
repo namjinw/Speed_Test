@@ -72,6 +72,7 @@ class _SoulShowPageState extends State<SoulShowPage> {
           onTap: () {
             SoulController.birth.value = null;
             CardController.soulCardNum = null;
+            CardController.saveCards(cardInfo);
             Navigator.pushAndRemoveUntil(
               context,
               PageRouteBuilder(

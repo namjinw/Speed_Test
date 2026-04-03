@@ -50,7 +50,6 @@ class _StartEnterState extends State<StartEnter> {
         borderRadius: .circular(55),
         onTap: () async {
           final bool empty = FlowController.user.value.isEmpty;
-          print(empty);
 
           if (!empty) {
             final bool success = await showDialog(
