@@ -1,17 +1,24 @@
+import 'dart:io';
+import 'dart:math';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:text/controller/card_controller.dart';
+import 'package:text/controller/flow_controller.dart';
 import 'package:text/controller/soul_controller.dart';
 import 'package:text/model/tarot_card.dart';
 import 'package:text/page/fruit.dart';
 import 'package:text/page/love.dart';
 import 'package:text/page/moon.dart';
 import 'package:text/page/soul.dart';
+import 'package:text/page/widget/home_tap.dart';
 import 'package:text/page/widget/soul_history.dart';
 import 'package:text/utils/base_widget.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../model/user.dart';
 import '../utils/util.dart';
 
 class HomePage extends StatefulWidget {
@@ -22,9 +29,24 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+
+  User get user => FlowController.user.value;
+
+  Future<void> getImage(ImageSource source) async {
+    ImagePicker picker = ImagePicker();
+
+    XFile? file = await picker.pickImage(source: source);
+
+    if (file != null) {
+      FlowController.user.value.profile = file.path;
+      await FlowController.saveUser(FlowController.user.value);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: appBar(),
       backgroundColor: Colors.transparent,
       resizeToAvoidBottomInset: false,
       extendBodyBehindAppBar: true,
@@ -46,73 +68,11 @@ class _HomePageState extends State<HomePage> {
     ),
   );
 
-  Widget overlay() => Stack(children: [content(), moon(), cardHistory()]);
-
-  Widget cardHistory() {
-    final cards = CardController.saveCardList;
-
-    return Positioned(
-      right: 20,
-      bottom: 50,
-      child: GestureDetector(
-        onDoubleTap: () {},
-        child: Container(
-          width: 60,
-          height: 60,
-          clipBehavior: .none,
-          decoration: BoxDecoration(
-            color: Colors.white.withAlpha(100),
-            shape: .circle
-          ),
-          child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-              borderRadius: .circular(60),
-              onTap: () {
-                if (cards.isEmpty) {
-                  ShowSnackBar(
-                    context,
-                    Icons.notifications_active_outlined,
-                    '아직 소울 카드 기록이 없습니다.',
-                  );
-                  return;
-                }
-
-                Navigator.pushAndRemoveUntil(
-                  context,
-                  PageRouteBuilder(
-                    pageBuilder: (context, animation, secondaryAnimation) =>
-                        FadeTransition(
-                          opacity: animation,
-                          child: SoulHistory(),
-                        ),
-                  ),
-                  (route) => true,
-                );
-              },
-              child: Stack(
-                alignment: .center,
-                children: [
-                  Align(
-                    child: SvgPicture.asset('assets/icons/history.svg', width: 30,),
-                    alignment: .center,
-                  ),
-                  ...List.generate(
-                    cards.length,
-                    (index) => cardItem(cards[index], index * 10),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget overlay() => Stack(children: [content(), HomeTapButtons()]);
 
   Widget cardItem(TarotCard e, double y) => Positioned(
     bottom: y - 180,
-    left: - sizew(context) / 2 + 50,
+    left: -sizew(context) / 2 + 50,
     child: Hero(
       tag: e.number,
       child: Container(
@@ -397,38 +357,80 @@ class _HomePageState extends State<HomePage> {
     ),
   );
 
-  Widget moon() => Positioned(
-    right: 15,
-    top: 0,
-    child: ValueListenableBuilder(
-      valueListenable: SoulController.moon,
-      builder: (context, value, child) => SafeArea(
-        child: GestureDetector(
-          onTap: () {
-            Navigator.pushAndRemoveUntil(
-              context,
-              CupertinoPageRoute(builder: (context) => MoonPage()),
-              (route) => true,
-            );
-          },
-          child: Row(
-            mainAxisAlignment: .end,
-            children: [
-              Container(
-                width: 35,
-                child: Image.asset('assets/images/moon.png'),
-                decoration: BoxDecoration(
-                  borderRadius: .circular(35),
-                  boxShadow: [
-                    BoxShadow(blurRadius: 18, color: moonColor.withAlpha(50)),
-                  ],
-                ),
-              ),
+  AppBar appBar() => AppBar(
+    backgroundColor: Colors.transparent,
+    title: profile(),
+    actions: [moon(), SizedBox(width: 15)],
+  );
 
-              NotoText('${value}', Colors.white, 16),
-            ],
-          ),
+  Widget moon() => ValueListenableBuilder(
+    valueListenable: SoulController.moon,
+    builder: (context, value, child) => SafeArea(
+      child: GestureDetector(
+        onTap: () {
+          Navigator.pushAndRemoveUntil(
+            context,
+            CupertinoPageRoute(builder: (context) => MoonPage()),
+            (route) => true,
+          );
+        },
+        child: Row(
+          mainAxisAlignment: .end,
+          children: [
+            Container(
+              width: 35,
+              child: Image.asset('assets/images/moon.png'),
+              decoration: BoxDecoration(
+                borderRadius: .circular(35),
+                boxShadow: [
+                  BoxShadow(blurRadius: 3, color: moonColor.withAlpha(15)),
+                ],
+              ),
+            ),
+
+            NotoText('${value}', Colors.white, 16),
+          ],
         ),
+      ),
+    ),
+  );
+
+  Widget profile() => Container(
+    width: 45,
+    height: 45,
+    decoration: BoxDecoration(
+      shape: .circle,
+      color: Colors.white,
+      image: DecorationImage(
+        image: user.profile.startsWith('assets')
+            ? AssetImage(user.profile)
+            : FileImage(File(user.profile)),
+      ),
+    ),
+    child: PopupMenuButton(
+      position: .under,
+      clipBehavior: .hardEdge,
+      onSelected: (value) {
+        getImage(value == 0 ? .gallery : .camera);
+        setState(() {});
+      },
+      iconColor: Colors.transparent,
+      borderRadius: .circular(45),
+      constraints: BoxConstraints(maxWidth: 120),
+      color: background.last,
+      offset: Offset(0, 20),
+      itemBuilder: (context) =>
+          .generate(2, (index) => profileSetButton(index)),
+    ),
+  );
+
+  PopupMenuItem profileSetButton(index) => PopupMenuItem(
+    value: index,
+    child: Center(
+      child: Noto600Text(
+        '${index == 0 ? '갤러리 보기' : '사진 촬영'} ',
+        Colors.white,
+        18,
       ),
     ),
   );

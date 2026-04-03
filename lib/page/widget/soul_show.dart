@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:text/controller/card_controller.dart';
 import 'package:text/controller/soul_controller.dart';
 import 'package:text/page/home.dart';
@@ -22,6 +23,9 @@ class _SoulShowPageState extends State<SoulShowPage> {
   final birth = SoulController.birth.value!;
   double angle = 0.0;
 
+  final GlobalKey key = GlobalKey();
+  String type = '';
+
   @override
   void initState() {
     super.initState();
@@ -42,27 +46,156 @@ class _SoulShowPageState extends State<SoulShowPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.black,
-      body: Padding(
-        padding: .symmetric(horizontal: 20, vertical: 60),
-        child: Stack(
-          children: [
-            beforeTitle(),
-            card(),
-            afterTitle(),
-            afterContent(),
-            afterButton(),
-          ],
+    return Stack(
+      children: [
+        RepaintBoundary(
+          key: key,
+          child: Scaffold(
+            backgroundColor: Colors.black,
+            body: Padding(
+              padding: .symmetric(horizontal: 20, vertical: 60),
+              child: Stack(
+                children: [
+                  beforeTitle(),
+                  card(),
+                  afterTitle(),
+                  afterContent(),
+                ],
+              ),
+            ),
+          ),
         ),
-      ),
+        afterButton(),
+        afterSave(),
+      ],
     );
   }
+
+  Widget afterSave() => Positioned(
+    right: 15,
+    bottom: 50,
+    child: IgnorePointer(
+      ignoring: change ? false : true,
+      child: AnimatedOpacity(
+        opacity: change ? 1 : 0,
+        duration: Duration(milliseconds: 400),
+        child: IconButton(
+          onPressed: () {
+            showDialog(
+              context: context,
+              builder: (context) => StatefulBuilder(
+                builder: (context, dialogSetState) =>
+                    saveDialog(context, dialogSetState),
+              ),
+            );
+          },
+          icon: Column(
+            children: [
+              SvgPicture.asset('assets/icons/download.svg', width: 35),
+              Noto600Text('결과 저장하기', Colors.white, 12),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+
+  Widget saveDialog(context, dialogSetState) => IgnorePointer(
+    ignoring: change ? false : true,
+    child: AnimatedOpacity(
+      opacity: change ? 1 : 0,
+      duration: Duration(milliseconds: 400),
+      child: Dialog(
+        backgroundColor: Colors.transparent,
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: .circular(16),
+            color: background.first.withAlpha(220),
+          ),
+          padding: .symmetric(vertical: 20, horizontal: 15),
+          child: Column(
+            mainAxisSize: .min,
+            children: [
+              NotoText('저장하기', Colors.white, 20),
+              saveType(dialogSetState),
+              SizedBox(height: 20),
+              buttons(),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+
+  Widget buttons() => Row(
+    mainAxisAlignment: .center,
+    children: [
+      button('닫기', () => Navigator.pop(context)),
+      SizedBox(width: 25),
+      button('저장하기', () async {
+        if (type.isEmpty) return;
+        print(type);
+        type == 'png' ? SoulController.saveImage(key) : SoulController.saveTextFile(cardInfo, birth);
+        Navigator.pop(context);
+      }),
+    ],
+  );
+
+  button(text, ontap) => Row(
+    mainAxisSize: .min,
+    children: [
+      Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: .circular(50),
+          onTap: ontap,
+          child: Container(
+            constraints: BoxConstraints(minWidth: 80),
+            decoration: BoxDecoration(
+              color: buttonColor.first.withAlpha(120),
+              borderRadius: .circular(50),
+            ),
+            padding: .symmetric(vertical: 7, horizontal: 12),
+            child: Row(
+              mainAxisAlignment: .center,
+              children: [NotoText(text, Colors.white, 18)],
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
+
+  Widget saveType(dialogSetState) => RadioGroup(
+    onChanged: (value) {
+      print(value);
+      type = value!;
+      dialogSetState(() {});
+    },
+    groupValue: type,
+    child: Column(
+      mainAxisSize: .min,
+      children: [
+        RadioListTile(
+          value: 'png',
+          title: Noto600Text('PNG', Colors.white, 18),
+          contentPadding: .zero,
+          visualDensity: .compact,
+        ),
+        RadioListTile(
+          value: 'txt',
+          title: Noto600Text('TXT', Colors.white, 18),
+          contentPadding: .zero,
+          visualDensity: .compact,
+        ),
+      ],
+    ),
+  );
 
   Widget afterButton() => Positioned(
     left: 0,
     right: 0,
-    bottom: 35,
+    bottom: 95,
     child: IgnorePointer(
       ignoring: change ? false : true,
       child: AnimatedOpacity(
@@ -87,7 +220,10 @@ class _SoulShowPageState extends State<SoulShowPage> {
             height: 55,
             decoration: BoxDecoration(
               shape: .circle,
-              border: .all(color: Colors.white.withAlpha(120), width: pixel(context).clamp(1.2, 1.5)),
+              border: .all(
+                color: Colors.white.withAlpha(120),
+                width: pixel(context).clamp(1.2, 1.5),
+              ),
             ),
             padding: .all(12),
             child: Stack(

@@ -58,9 +58,7 @@ class _SoulHistoryState extends State<SoulHistory> {
                 borderRadius: .circular(50),
                 onTap: ontap,
                 child: Container(
-                  constraints: BoxConstraints(
-                    minWidth: 100
-                  ),
+                  constraints: BoxConstraints(minWidth: 100),
                   decoration: BoxDecoration(
                     color: buttonColor.first.withAlpha(120),
                     borderRadius: .circular(50),
@@ -109,7 +107,7 @@ class _SoulHistoryState extends State<SoulHistory> {
             ),
           ),
           SizedBox(height: 20),
-          button('확인', () => Navigator.pop(context),)
+          button('확인', () => Navigator.pop(context)),
         ],
       ),
     ),
@@ -149,15 +147,12 @@ class _SoulHistoryState extends State<SoulHistory> {
   );
 
   Widget card(TarotCard card, double left, index) => AnimatedPositioned(
-    duration: Duration(milliseconds: 500),
-    curve: Curves.easeOutCubic,
-    left: selected == card.number ? sizew(context) / 2 - 130 : left,
-    bottom: selected == card.number ? sizeh(context) / 2 - 20 : 40,
+    duration: Duration(milliseconds: 700),
+    curve: Curves.easeOutCirc,
+    left: selected == card.number && cardIndex == index ? sizew(context) / 2 - 130 : left,
+    bottom: selected == card.number && cardIndex == index ? sizeh(context) / 2 - 20 : 40,
     child: GestureDetector(
       onTap: () {
-        if (selected == card.number) {
-          print('같은');
-        }
         selected = card.number;
         cardIndex = index;
         setState(() {});
@@ -165,13 +160,16 @@ class _SoulHistoryState extends State<SoulHistory> {
       child: Hero(
         tag: card.number,
         child: AnimatedContainer(
-          duration: Duration(milliseconds: 450),
-          curve: Curves.easeOutCubic,
-          width: selected == card.number ? 190 : 88,
-          height: selected == card.number ? 310 : 140,
+          duration: Duration(milliseconds: 750),
+          curve: Curves.easeOutCirc,
+          width: selected == card.number && cardIndex == index ? 190 : 88,
+          height: selected == card.number && cardIndex == index ? 310 : 140,
           clipBehavior: .hardEdge,
-          decoration: BoxDecoration(borderRadius: .circular(8)),
-          child: selected == card.number
+          decoration: BoxDecoration(
+            borderRadius: .circular(8),
+            color: Colors.white.withAlpha(60),
+          ),
+          child: selected == card.number && cardIndex == index
               ? Image.asset(
                   'assets/images/tarot_cards/${card.image}',
                   fit: .cover,
