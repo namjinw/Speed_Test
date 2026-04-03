@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:text/controller/soul_controller.dart';
 import 'package:text/model/tarot_card.dart';
@@ -15,6 +16,7 @@ class CardController {
   static List<TarotCard> loveList = [];
 
   static TarotType? cardType;
+  static TarotCard? best;
 
   static Future<void> getSoulCard() async {
     final String load = await rootBundle.loadString(
@@ -67,5 +69,17 @@ class CardController {
       cardList.take(3).map((e) => TarotCard.fromJson(jsonDecode(e))).toList(),
     );
     print(saveCardList.length);
+  }
+
+  static Future<void> saveBestCard(TarotCard card) async {
+    final cardJson = jsonEncode(card.toJson());
+    await SoulController.prefs.setString('best', cardJson);
+  }
+
+  static Future<void> getBestCard() async {
+    final json = SoulController.prefs.getString('best');
+    if (json != null) {
+      best = TarotCard.fromJson(jsonDecode(json));
+    }
   }
 }

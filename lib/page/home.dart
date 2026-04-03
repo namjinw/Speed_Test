@@ -29,7 +29,6 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-
   User get user => FlowController.user.value;
 
   Future<void> getImage(ImageSource source) async {

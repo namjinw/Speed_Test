@@ -72,4 +72,4 @@ ${card.storytelling.split('.').map((e) => e.trim(),).join('.\n\n')}
   }
 }
 
-enum TarotType { fruit, love }
+enum TarotType { fruit, love, soul }

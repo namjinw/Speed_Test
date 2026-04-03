@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:text/controller/card_controller.dart';
 import 'package:text/controller/soul_controller.dart';
 import 'package:text/page/home.dart';
@@ -19,6 +20,7 @@ class _CardPageState extends State<CardPage> {
       : CardController.loveList[CardController.fruitCardNum!];
 
   bool change = false;
+  bool pick = false;
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +56,41 @@ class _CardPageState extends State<CardPage> {
       ),
       Positioned(left: 0, right: 0, bottom: -30, child: cloudWidget()),
       screenContent(),
+      bestButton(),
     ],
+  );
+
+  Widget bestButton() => Positioned(
+    right: 20,
+    top: 50,
+    child: IgnorePointer(
+      ignoring: change ? false : true,
+      child: AnimatedOpacity(
+        duration: Duration(milliseconds: 400),
+        opacity: change ? 1 : 0,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: .circular(30),
+            onTap: () async {
+              pick = true;
+
+              await CardController.saveBestCard(cardInfo);
+
+              ShowSnackBar(context, Icons.star, '베스트 카드 등록이 되었습니다!');
+              setState(() {});
+            },
+            child: Container(
+              width: 40,
+              padding: .all(7),
+              child: SvgPicture.asset(
+                'assets/icons/star${pick ? '' : '_border'}.svg',
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
   );
 
   Widget screenContent() => Stack(
