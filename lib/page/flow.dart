@@ -5,6 +5,7 @@ import 'package:dvas/page/flow/birth_enter.dart';
 import 'package:dvas/page/flow/check_enter.dart';
 import 'package:dvas/page/flow/gender_enter.dart';
 import 'package:dvas/page/flow/name_enter.dart';
+import 'package:dvas/page/flow/profile_enter.dart';
 import 'package:dvas/page/flow/start_enter.dart';
 import 'package:dvas/utils/util.dart';
 import 'package:flutter/material.dart';
@@ -28,6 +29,7 @@ class _FlowPageState extends State<FlowPage> {
     '성별을 선택해주세요.',
     '태어난 날짜를 입력해주세요.',
     '태어난 시간을 입력해주세요.',
+    '프로필 사진을 입력해주세요.',
     '입력한 정보가 맞는지 확인해주세요.',
   ];
 
@@ -112,10 +114,10 @@ class _FlowPageState extends State<FlowPage> {
     left: 0,
     bottom: 60,
     child: IgnorePointer(
-      ignoring: value == 0 || value == 6 ? true : false,
+      ignoring: value == 0 || value == 7 ? true : false,
       child: AnimatedOpacity(
         duration: Duration(milliseconds: 150),
-        opacity: value == 0 || value == 6 ? 0 : 1,
+        opacity: value == 0 || value == 7 ? 0 : 1,
         child: Row(
           spacing: 12,
           mainAxisAlignment: .center,
@@ -126,6 +128,13 @@ class _FlowPageState extends State<FlowPage> {
                   value == 5
                       ? button(
                           '잘 모르겠어요',
+                          () => FlowController.pageIndex.value++,
+                          leftIcon: false,
+                        )
+                      : SizedBox(),
+                  value == 6
+                      ? button(
+                          '넘어가기',
                           () => FlowController.pageIndex.value++,
                           leftIcon: false,
                         )
@@ -179,7 +188,7 @@ class _FlowPageState extends State<FlowPage> {
     right: 0,
     bottom: 0,
     child: Opacity(
-      opacity: value == 0 || value == 6 ? 0 : 1,
+      opacity: value == 0 || value >= 6 ? 0 : 1,
       child: SafeArea(
         child: Container(
           height: 8,
@@ -211,6 +220,7 @@ class _FlowPageState extends State<FlowPage> {
       const GenderEnter(),
       const BirthEnter(),
       const BirthTimeEnter(),
+      const ProfileEnter(),
       const CheckEnter(),
     ];
 

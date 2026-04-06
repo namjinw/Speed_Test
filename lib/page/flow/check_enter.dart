@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dvas/controller/flow_controller.dart';
 import 'package:dvas/model/user.dart';
 import 'package:dvas/page/home.dart';
@@ -35,13 +37,48 @@ class _CheckEnterState extends State<CheckEnter> {
             ],
           ),
           check(4, '${DateFormat('생일 : yyyy.MM.dd').format(user.birth)}'),
-          check(5, '${DateFormat('태어난 시간 : HH:mm').format(user.birth)}'),
+          Row(
+            children: [
+              Expanded(
+                child: check(
+                  5,
+                  '${DateFormat('태어난 시간 : HH:mm').format(user.birth)}',
+                ),
+              ),
+              SizedBox(width: 12),
+              SizedBox(width: 55, child: profile(6)),
+            ],
+          ),
           SizedBox(height: 30),
           button(),
         ],
       ),
     );
   }
+
+  Widget profile(page) => GestureDetector(
+    onTap: () {
+      FlowController.pageIndex.value = page;
+      FlowController.backIndex = 7;
+    },
+    child: Container(
+      width: 55,
+      height: 55,
+      decoration: BoxDecoration(
+        border: .all(
+          width: pixel(context).clamp(1.2, 1.3),
+          color: Colors.white.withAlpha(150),
+        ),
+        image: user.profile != null
+            ? DecorationImage(image: FileImage(File(user.profile!)))
+            : null,
+        borderRadius: .circular(50),
+      ),
+      child: user.profile == null ? Center(
+        child: noto600Text('미등록', Colors.white, 15),
+      ) : null,
+    ),
+  );
 
   Widget button() => Container(
     width: 200,
@@ -103,7 +140,7 @@ class _CheckEnterState extends State<CheckEnter> {
   Widget check(page, text, {useIcon = false}) => GestureDetector(
     onTap: () {
       FlowController.pageIndex.value = page;
-      FlowController.backIndex = 6;
+      FlowController.backIndex = 7;
     },
     child: Container(
       padding: .symmetric(horizontal: useIcon ? 6 : 25),

@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 
 void main() async {
 
+  WidgetsFlutterBinding.ensureInitialized();
+
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
